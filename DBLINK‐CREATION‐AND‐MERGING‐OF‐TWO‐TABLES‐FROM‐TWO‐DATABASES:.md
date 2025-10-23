@@ -3670,7 +3670,397 @@ EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY DEPARTMENT
 
 2889 rows selected.
 
-SQL>
+SQL> select a.employee_id,a.first_name,a.last_name,a.salary,a.manager_id,b.department_name,b.location_id from
+  2  employees@dblink1 a,hr.departments b where a.manager_id=b.manager_id;
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY MANAGER_ID DEPARTMENT_NAME                LOCATION_                ID
+----------- -------------------- ------------------------- ---------- ---------- ------------------------------ ---------                --
+        101 Neena                Kochhar                        17000        100 Executive                             17                00
+        102 Lex                  De Haan                        17000        100 Executive                             17                00
+        104 Bruce                Ernst                           6000        103 IT                                    14                00
+        105 David                Austin                          4800        103 IT                                    14                00
+        106 Valli                Pataballa                       4800        103 IT                                    14                00
+        107 Diana                Lorentz                         4200        103 IT                                    14                00
+        109 Daniel               Faviet                          9000        108 Finance                               17                00
+        110 John                 Chen                            8200        108 Finance                               17                00
+        111 Ismael               Sciarra                         7700        108 Finance                               17                00
+        112 Jose Manuel          Urman                           7800        108 Finance                               17                00
+        113 Luis                 Popp                            6900        108 Finance                               17                00
+        114 Den                  Raphaely                       11000        100 Executive                             17                00
+        115 Alexander            Khoo                            3100        114 Purchasing                            17                00
+        116 Shelli               Baida                           2900        114 Purchasing                            17                00
+        117 Sigal                Tobias                          2800        114 Purchasing                            17                00
+        118 Guy                  Himuro                          2600        114 Purchasing                            17                00
+        119 Karen                Colmenares                      2500        114 Purchasing                            17                00
+        120 Matthew              Weiss                           8000        100 Executive                             17                00
+        121 Adam                 Fripp                           8200        100 Executive                             17                00
+        122 Payam                Kaufling                        7900        100 Executive                             17                00
+        123 Shanta               Vollman                         6500        100 Executive                             17                00
+        124 Kevin                Mourgos                         5800        100 Executive                             17                00
+        129 Laura                Bissot                          3300        121 Shipping                              15                00
+        130 Mozhe                Atkinson                        2800        121 Shipping                              15                00
+        131 James                Marlow                          2500        121 Shipping                              15                00
+        132 TJ                   Olson                           2100        121 Shipping                              15                00
+        145 John                 Russell                        14000        100 Executive                             17                00
+        146 Karen                Partners                       13500        100 Executive                             17                00
+        147 Alberto              Errazuriz                      12000        100 Executive                             17                00
+        148 Gerald               Cambrault                      11000        100 Executive                             17                00
+        149 Eleni                Zlotkey                        10500        100 Executive                             17                00
+        150 Peter                Tucker                         10000        145 Sales                                 25                00
+        151 David                Bernstein                       9500        145 Sales                                 25                00
+        152 Peter                Hall                            9000        145 Sales                                 25                00
+        153 Christopher          Olsen                           8000        145 Sales                                 25                00
+        154 Nanette              Cambrault                       7500        145 Sales                                 25                00
+        155 Oliver               Tuvault                         7000        145 Sales                                 25                00
+        184 Nandita              Sarchand                        4200        121 Shipping                              15                00
+        185 Alexis               Bull                            4100        121 Shipping                              15                00
+        186 Julia                Dellinger                       3400        121 Shipping                              15                00
+        187 Anthony              Cabrio                          3000        121 Shipping                              15                00
+        201 Michael              Hartstein                      13000        100 Executive                             17                00
+        202 Pat                  Fay                             6000        201 Marketing                             18                00
+        206 William              Gietz                           8300        205 Accounting                            17                00
+
+44 rows selected.
+
+SQL> set lin 400
+SQL> /
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY MANAGER_ID DEPARTMENT_NAME                LOCATION_                ID
+----------- -------------------- ------------------------- ---------- ---------- ------------------------------ ---------                --
+        101 Neena                Kochhar                        17000        100 Executive                             17                00
+        102 Lex                  De Haan                        17000        100 Executive                             17                00
+        104 Bruce                Ernst                           6000        103 IT                                    14                00
+        105 David                Austin                          4800        103 IT                                    14                00
+        106 Valli                Pataballa                       4800        103 IT                                    14                00
+        107 Diana                Lorentz                         4200        103 IT                                    14                00
+        109 Daniel               Faviet                          9000        108 Finance                               17                00
+        110 John                 Chen                            8200        108 Finance                               17                00
+        111 Ismael               Sciarra                         7700        108 Finance                               17                00
+        112 Jose Manuel          Urman                           7800        108 Finance                               17                00
+        113 Luis                 Popp                            6900        108 Finance                               17                00
+        114 Den                  Raphaely                       11000        100 Executive                             17                00
+        115 Alexander            Khoo                            3100        114 Purchasing                            17                00
+        116 Shelli               Baida                           2900        114 Purchasing                            17                00
+        117 Sigal                Tobias                          2800        114 Purchasing                            17                00
+        118 Guy                  Himuro                          2600        114 Purchasing                            17                00
+        119 Karen                Colmenares                      2500        114 Purchasing                            17                00
+        120 Matthew              Weiss                           8000        100 Executive                             17                00
+        121 Adam                 Fripp                           8200        100 Executive                             17                00
+        122 Payam                Kaufling                        7900        100 Executive                             17                00
+        123 Shanta               Vollman                         6500        100 Executive                             17                00
+        124 Kevin                Mourgos                         5800        100 Executive                             17                00
+        129 Laura                Bissot                          3300        121 Shipping                              15                00
+        130 Mozhe                Atkinson                        2800        121 Shipping                              15                00
+        131 James                Marlow                          2500        121 Shipping                              15                00
+        132 TJ                   Olson                           2100        121 Shipping                              15                00
+        145 John                 Russell                        14000        100 Executive                             17                00
+        146 Karen                Partners                       13500        100 Executive                             17                00
+        147 Alberto              Errazuriz                      12000        100 Executive                             17                00
+        148 Gerald               Cambrault                      11000        100 Executive                             17                00
+        149 Eleni                Zlotkey                        10500        100 Executive                             17                00
+        150 Peter                Tucker                         10000        145 Sales                                 25                00
+        151 David                Bernstein                       9500        145 Sales                                 25                00
+        152 Peter                Hall                            9000        145 Sales                                 25                00
+        153 Christopher          Olsen                           8000        145 Sales                                 25                00
+        154 Nanette              Cambrault                       7500        145 Sales                                 25                00
+        155 Oliver               Tuvault                         7000        145 Sales                                 25                00
+        184 Nandita              Sarchand                        4200        121 Shipping                              15                00
+        185 Alexis               Bull                            4100        121 Shipping                              15                00
+        186 Julia                Dellinger                       3400        121 Shipping                              15                00
+        187 Anthony              Cabrio                          3000        121 Shipping                              15                00
+        201 Michael              Hartstein                      13000        100 Executive                             17                00
+        202 Pat                  Fay                             6000        201 Marketing                             18                00
+        206 William              Gietz                           8300        205 Accounting                            17                00
+
+44 rows selected.
+
+SQL> set line 350 pages 400
+SQL> /
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY MANAGER_ID DEPARTMENT_NAME                LOCATION_ID
+----------- -------------------- ------------------------- ---------- ---------- ------------------------------ -----------
+        101 Neena                Kochhar                        17000        100 Executive                             1700
+        102 Lex                  De Haan                        17000        100 Executive                             1700
+        104 Bruce                Ernst                           6000        103 IT                                    1400
+        105 David                Austin                          4800        103 IT                                    1400
+        106 Valli                Pataballa                       4800        103 IT                                    1400
+        107 Diana                Lorentz                         4200        103 IT                                    1400
+        109 Daniel               Faviet                          9000        108 Finance                               1700
+        110 John                 Chen                            8200        108 Finance                               1700
+        111 Ismael               Sciarra                         7700        108 Finance                               1700
+        112 Jose Manuel          Urman                           7800        108 Finance                               1700
+        113 Luis                 Popp                            6900        108 Finance                               1700
+        114 Den                  Raphaely                       11000        100 Executive                             1700
+        115 Alexander            Khoo                            3100        114 Purchasing                            1700
+        116 Shelli               Baida                           2900        114 Purchasing                            1700
+        117 Sigal                Tobias                          2800        114 Purchasing                            1700
+        118 Guy                  Himuro                          2600        114 Purchasing                            1700
+        119 Karen                Colmenares                      2500        114 Purchasing                            1700
+        120 Matthew              Weiss                           8000        100 Executive                             1700
+        121 Adam                 Fripp                           8200        100 Executive                             1700
+        122 Payam                Kaufling                        7900        100 Executive                             1700
+        123 Shanta               Vollman                         6500        100 Executive                             1700
+        124 Kevin                Mourgos                         5800        100 Executive                             1700
+        129 Laura                Bissot                          3300        121 Shipping                              1500
+        130 Mozhe                Atkinson                        2800        121 Shipping                              1500
+        131 James                Marlow                          2500        121 Shipping                              1500
+        132 TJ                   Olson                           2100        121 Shipping                              1500
+        145 John                 Russell                        14000        100 Executive                             1700
+        146 Karen                Partners                       13500        100 Executive                             1700
+        147 Alberto              Errazuriz                      12000        100 Executive                             1700
+        148 Gerald               Cambrault                      11000        100 Executive                             1700
+        149 Eleni                Zlotkey                        10500        100 Executive                             1700
+        150 Peter                Tucker                         10000        145 Sales                                 2500
+        151 David                Bernstein                       9500        145 Sales                                 2500
+        152 Peter                Hall                            9000        145 Sales                                 2500
+        153 Christopher          Olsen                           8000        145 Sales                                 2500
+        154 Nanette              Cambrault                       7500        145 Sales                                 2500
+        155 Oliver               Tuvault                         7000        145 Sales                                 2500
+        184 Nandita              Sarchand                        4200        121 Shipping                              1500
+        185 Alexis               Bull                            4100        121 Shipping                              1500
+        186 Julia                Dellinger                       3400        121 Shipping                              1500
+        187 Anthony              Cabrio                          3000        121 Shipping                              1500
+        201 Michael              Hartstein                      13000        100 Executive                             1700
+        202 Pat                  Fay                             6000        201 Marketing                             1800
+        206 William              Gietz                           8300        205 Accounting                            1700
+
+44 rows selected.
+
+SQL> l
+  1  select a.employee_id,a.first_name,a.last_name,a.salary,a.manager_id,b.department_name,b.location_id from
+  2* employees@dblink1 a,hr.departments b where a.manager_id=b.manager_id
+SQL> select a.employee_id,a.first_name,a.last_name,a.salary,a.manager_id,a.department_id,b.department_name,b.location_id from
+  2   employees@dblink1 a,hr.departments b where a.department_id=b.department_id;
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY MANAGER_ID DEPARTMENT_ID DEPARTMENT_NAME                                LOCATION_ID
+----------- -------------------- ------------------------- ---------- ---------- ------------- --------------------------                ---- -----------
+        200 Jennifer             Whalen                          4400        101            10 Administration                                1700
+        201 Michael              Hartstein                      13000        100            20 Marketing                                     1800
+        202 Pat                  Fay                             6000        201            20 Marketing                                     1800
+        114 Den                  Raphaely                       11000        100            30 Purchasing                                    1700
+        115 Alexander            Khoo                            3100        114            30 Purchasing                                    1700
+        116 Shelli               Baida                           2900        114            30 Purchasing                                    1700
+        117 Sigal                Tobias                          2800        114            30 Purchasing                                    1700
+        118 Guy                  Himuro                          2600        114            30 Purchasing                                    1700
+        119 Karen                Colmenares                      2500        114            30 Purchasing                                    1700
+        203 Susan                Mavris                          6500        101            40 Human Resources                               2400
+        120 Matthew              Weiss                           8000        100            50 Shipping                                      1500
+        121 Adam                 Fripp                           8200        100            50 Shipping                                      1500
+        122 Payam                Kaufling                        7900        100            50 Shipping                                      1500
+        123 Shanta               Vollman                         6500        100            50 Shipping                                      1500
+        124 Kevin                Mourgos                         5800        100            50 Shipping                                      1500
+        125 Julia                Nayer                           3200        120            50 Shipping                                      1500
+        126 Irene                Mikkilineni                     2700        120            50 Shipping                                      1500
+        127 James                Landry                          2400        120            50 Shipping                                      1500
+        128 Steven               Markle                          2200        120            50 Shipping                                      1500
+        129 Laura                Bissot                          3300        121            50 Shipping                                      1500
+        130 Mozhe                Atkinson                        2800        121            50 Shipping                                      1500
+        131 James                Marlow                          2500        121            50 Shipping                                      1500
+        132 TJ                   Olson                           2100        121            50 Shipping                                      1500
+        133 Jason                Mallin                          3300        122            50 Shipping                                      1500
+        134 Michael              Rogers                          2900        122            50 Shipping                                      1500
+        135 Ki                   Gee                             2400        122            50 Shipping                                      1500
+        136 Hazel                Philtanker                      2200        122            50 Shipping                                      1500
+        137 Renske               Ladwig                          3600        123            50 Shipping                                      1500
+        138 Stephen              Stiles                          3200        123            50 Shipping                                      1500
+        139 John                 Seo                             2700        123            50 Shipping                                      1500
+        140 Joshua               Patel                           2500        123            50 Shipping                                      1500
+        141 Trenna               Rajs                            3500        124            50 Shipping                                      1500
+        142 Curtis               Davies                          3100        124            50 Shipping                                      1500
+        143 Randall              Matos                           2600        124            50 Shipping                                      1500
+        144 Peter                Vargas                          2500        124            50 Shipping                                      1500
+        180 Winston              Taylor                          3200        120            50 Shipping                                      1500
+        181 Jean                 Fleaur                          3100        120            50 Shipping                                      1500
+        182 Martha               Sullivan                        2500        120            50 Shipping                                      1500
+        183 Girard               Geoni                           2800        120            50 Shipping                                      1500
+        184 Nandita              Sarchand                        4200        121            50 Shipping                                      1500
+        185 Alexis               Bull                            4100        121            50 Shipping                                      1500
+        186 Julia                Dellinger                       3400        121            50 Shipping                                      1500
+        187 Anthony              Cabrio                          3000        121            50 Shipping                                      1500
+        188 Kelly                Chung                           3800        122            50 Shipping                                      1500
+        189 Jennifer             Dilly                           3600        122            50 Shipping                                      1500
+        190 Timothy              Gates                           2900        122            50 Shipping                                      1500
+        191 Randall              Perkins                         2500        122            50 Shipping                                      1500
+        192 Sarah                Bell                            4000        123            50 Shipping                                      1500
+        193 Britney              Everett                         3900        123            50 Shipping                                      1500
+        194 Samuel               McCain                          3200        123            50 Shipping                                      1500
+        195 Vance                Jones                           2800        123            50 Shipping                                      1500
+        196 Alana                Walsh                           3100        124            50 Shipping                                      1500
+        197 Kevin                Feeney                          3000        124            50 Shipping                                      1500
+        198 Donald               OConnell                        2600        124            50 Shipping                                      1500
+        199 Douglas              Grant                           2600        124            50 Shipping                                      1500
+        103 Alexander            Hunold                          9000        102            60 IT                                            1400
+        104 Bruce                Ernst                           6000        103            60 IT                                            1400
+        105 David                Austin                          4800        103            60 IT                                            1400
+        106 Valli                Pataballa                       4800        103            60 IT                                            1400
+        107 Diana                Lorentz                         4200        103            60 IT                                            1400
+        204 Hermann              Baer                           10000        101            70 Public Relations                              2700
+        145 John                 Russell                        14000        100            80 Sales                                         2500
+        146 Karen                Partners                       13500        100            80 Sales                                         2500
+        147 Alberto              Errazuriz                      12000        100            80 Sales                                         2500
+        148 Gerald               Cambrault                      11000        100            80 Sales                                         2500
+        149 Eleni                Zlotkey                        10500        100            80 Sales                                         2500
+        150 Peter                Tucker                         10000        145            80 Sales                                         2500
+        151 David                Bernstein                       9500        145            80 Sales                                         2500
+        152 Peter                Hall                            9000        145            80 Sales                                         2500
+        153 Christopher          Olsen                           8000        145            80 Sales                                         2500
+        154 Nanette              Cambrault                       7500        145            80 Sales                                         2500
+        155 Oliver               Tuvault                         7000        145            80 Sales                                         2500
+        156 Janette              King                           10000        146            80 Sales                                         2500
+        157 Patrick              Sully                           9500        146            80 Sales                                         2500
+        158 Allan                McEwen                          9000        146            80 Sales                                         2500
+        159 Lindsey              Smith                           8000        146            80 Sales                                         2500
+        160 Louise               Doran                           7500        146            80 Sales                                         2500
+        161 Sarath               Sewall                          7000        146            80 Sales                                         2500
+        162 Clara                Vishney                        10500        147            80 Sales                                         2500
+        163 Danielle             Greene                          9500        147            80 Sales                                         2500
+        164 Mattea               Marvins                         7200        147            80 Sales                                         2500
+        165 David                Lee                             6800        147            80 Sales                                         2500
+        166 Sundar               Ande                            6400        147            80 Sales                                         2500
+        167 Amit                 Banda                           6200        147            80 Sales                                         2500
+        168 Lisa                 Ozer                           11500        148            80 Sales                                         2500
+        169 Harrison             Bloom                          10000        148            80 Sales                                         2500
+        170 Tayler               Fox                             9600        148            80 Sales                                         2500
+        171 William              Smith                           7400        148            80 Sales                                         2500
+        172 Elizabeth            Bates                           7300        148            80 Sales                                         2500
+        173 Sundita              Kumar                           6100        148            80 Sales                                         2500
+        174 Ellen                Abel                           11000        149            80 Sales                                         2500
+        175 Alyssa               Hutton                          8800        149            80 Sales                                         2500
+        176 Jonathon             Taylor                          8600        149            80 Sales                                         2500
+        177 Jack                 Livingston                      8400        149            80 Sales                                         2500
+        179 Charles              Johnson                         6200        149            80 Sales                                         2500
+        100 Steven               King                           24000                       90 Executive                                     1700
+        101 Neena                Kochhar                        17000        100            90 Executive                                     1700
+        102 Lex                  De Haan                        17000        100            90 Executive                                     1700
+        108 Nancy                Greenberg                      12008        101           100 Finance                                       1700
+        109 Daniel               Faviet                          9000        108           100 Finance                                       1700
+        110 John                 Chen                            8200        108           100 Finance                                       1700
+        111 Ismael               Sciarra                         7700        108           100 Finance                                       1700
+        112 Jose Manuel          Urman                           7800        108           100 Finance                                       1700
+        113 Luis                 Popp                            6900        108           100 Finance                                       1700
+        205 Shelley              Higgins                        12008        101           110 Accounting                                    1700
+        206 William              Gietz                           8300        205           110 Accounting                                    1700
+
+106 rows selected.
+
+SQL> set line 400 pages 400
+SQL> /
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                     SALARY MANAGER_ID DEPARTMENT_ID DEPARTMENT_NAME                LOCATION_ID
+----------- -------------------- ------------------------- ---------- ---------- ------------- ------------------------------ -----------
+        200 Jennifer             Whalen                          4400        101            10 Administration                        1700
+        201 Michael              Hartstein                      13000        100            20 Marketing                             1800
+        202 Pat                  Fay                             6000        201            20 Marketing                             1800
+        114 Den                  Raphaely                       11000        100            30 Purchasing                            1700
+        115 Alexander            Khoo                            3100        114            30 Purchasing                            1700
+        116 Shelli               Baida                           2900        114            30 Purchasing                            1700
+        117 Sigal                Tobias                          2800        114            30 Purchasing                            1700
+        118 Guy                  Himuro                          2600        114            30 Purchasing                            1700
+        119 Karen                Colmenares                      2500        114            30 Purchasing                            1700
+        203 Susan                Mavris                          6500        101            40 Human Resources                       2400
+        120 Matthew              Weiss                           8000        100            50 Shipping                              1500
+        121 Adam                 Fripp                           8200        100            50 Shipping                              1500
+        122 Payam                Kaufling                        7900        100            50 Shipping                              1500
+        123 Shanta               Vollman                         6500        100            50 Shipping                              1500
+        124 Kevin                Mourgos                         5800        100            50 Shipping                              1500
+        125 Julia                Nayer                           3200        120            50 Shipping                              1500
+        126 Irene                Mikkilineni                     2700        120            50 Shipping                              1500
+        127 James                Landry                          2400        120            50 Shipping                              1500
+        128 Steven               Markle                          2200        120            50 Shipping                              1500
+        129 Laura                Bissot                          3300        121            50 Shipping                              1500
+        130 Mozhe                Atkinson                        2800        121            50 Shipping                              1500
+        131 James                Marlow                          2500        121            50 Shipping                              1500
+        132 TJ                   Olson                           2100        121            50 Shipping                              1500
+        133 Jason                Mallin                          3300        122            50 Shipping                              1500
+        134 Michael              Rogers                          2900        122            50 Shipping                              1500
+        135 Ki                   Gee                             2400        122            50 Shipping                              1500
+        136 Hazel                Philtanker                      2200        122            50 Shipping                              1500
+        137 Renske               Ladwig                          3600        123            50 Shipping                              1500
+        138 Stephen              Stiles                          3200        123            50 Shipping                              1500
+        139 John                 Seo                             2700        123            50 Shipping                              1500
+        140 Joshua               Patel                           2500        123            50 Shipping                              1500
+        141 Trenna               Rajs                            3500        124            50 Shipping                              1500
+        142 Curtis               Davies                          3100        124            50 Shipping                              1500
+        143 Randall              Matos                           2600        124            50 Shipping                              1500
+        144 Peter                Vargas                          2500        124            50 Shipping                              1500
+        180 Winston              Taylor                          3200        120            50 Shipping                              1500
+        181 Jean                 Fleaur                          3100        120            50 Shipping                              1500
+        182 Martha               Sullivan                        2500        120            50 Shipping                              1500
+        183 Girard               Geoni                           2800        120            50 Shipping                              1500
+        184 Nandita              Sarchand                        4200        121            50 Shipping                              1500
+        185 Alexis               Bull                            4100        121            50 Shipping                              1500
+        186 Julia                Dellinger                       3400        121            50 Shipping                              1500
+        187 Anthony              Cabrio                          3000        121            50 Shipping                              1500
+        188 Kelly                Chung                           3800        122            50 Shipping                              1500
+        189 Jennifer             Dilly                           3600        122            50 Shipping                              1500
+        190 Timothy              Gates                           2900        122            50 Shipping                              1500
+        191 Randall              Perkins                         2500        122            50 Shipping                              1500
+        192 Sarah                Bell                            4000        123            50 Shipping                              1500
+        193 Britney              Everett                         3900        123            50 Shipping                              1500
+        194 Samuel               McCain                          3200        123            50 Shipping                              1500
+        195 Vance                Jones                           2800        123            50 Shipping                              1500
+        196 Alana                Walsh                           3100        124            50 Shipping                              1500
+        197 Kevin                Feeney                          3000        124            50 Shipping                              1500
+        198 Donald               OConnell                        2600        124            50 Shipping                              1500
+        199 Douglas              Grant                           2600        124            50 Shipping                              1500
+        103 Alexander            Hunold                          9000        102            60 IT                                    1400
+        104 Bruce                Ernst                           6000        103            60 IT                                    1400
+        105 David                Austin                          4800        103            60 IT                                    1400
+        106 Valli                Pataballa                       4800        103            60 IT                                    1400
+        107 Diana                Lorentz                         4200        103            60 IT                                    1400
+        204 Hermann              Baer                           10000        101            70 Public Relations                      2700
+        145 John                 Russell                        14000        100            80 Sales                                 2500
+        146 Karen                Partners                       13500        100            80 Sales                                 2500
+        147 Alberto              Errazuriz                      12000        100            80 Sales                                 2500
+        148 Gerald               Cambrault                      11000        100            80 Sales                                 2500
+        149 Eleni                Zlotkey                        10500        100            80 Sales                                 2500
+        150 Peter                Tucker                         10000        145            80 Sales                                 2500
+        151 David                Bernstein                       9500        145            80 Sales                                 2500
+        152 Peter                Hall                            9000        145            80 Sales                                 2500
+        153 Christopher          Olsen                           8000        145            80 Sales                                 2500
+        154 Nanette              Cambrault                       7500        145            80 Sales                                 2500
+        155 Oliver               Tuvault                         7000        145            80 Sales                                 2500
+        156 Janette              King                           10000        146            80 Sales                                 2500
+        157 Patrick              Sully                           9500        146            80 Sales                                 2500
+        158 Allan                McEwen                          9000        146            80 Sales                                 2500
+        159 Lindsey              Smith                           8000        146            80 Sales                                 2500
+        160 Louise               Doran                           7500        146            80 Sales                                 2500
+        161 Sarath               Sewall                          7000        146            80 Sales                                 2500
+        162 Clara                Vishney                        10500        147            80 Sales                                 2500
+        163 Danielle             Greene                          9500        147            80 Sales                                 2500
+        164 Mattea               Marvins                         7200        147            80 Sales                                 2500
+        165 David                Lee                             6800        147            80 Sales                                 2500
+        166 Sundar               Ande                            6400        147            80 Sales                                 2500
+        167 Amit                 Banda                           6200        147            80 Sales                                 2500
+        168 Lisa                 Ozer                           11500        148            80 Sales                                 2500
+        169 Harrison             Bloom                          10000        148            80 Sales                                 2500
+        170 Tayler               Fox                             9600        148            80 Sales                                 2500
+        171 William              Smith                           7400        148            80 Sales                                 2500
+        172 Elizabeth            Bates                           7300        148            80 Sales                                 2500
+        173 Sundita              Kumar                           6100        148            80 Sales                                 2500
+        174 Ellen                Abel                           11000        149            80 Sales                                 2500
+        175 Alyssa               Hutton                          8800        149            80 Sales                                 2500
+        176 Jonathon             Taylor                          8600        149            80 Sales                                 2500
+        177 Jack                 Livingston                      8400        149            80 Sales                                 2500
+        179 Charles              Johnson                         6200        149            80 Sales                                 2500
+        100 Steven               King                           24000                       90 Executive                             1700
+        101 Neena                Kochhar                        17000        100            90 Executive                             1700
+        102 Lex                  De Haan                        17000        100            90 Executive                             1700
+        108 Nancy                Greenberg                      12008        101           100 Finance                               1700
+        109 Daniel               Faviet                          9000        108           100 Finance                               1700
+        110 John                 Chen                            8200        108           100 Finance                               1700
+        111 Ismael               Sciarra                         7700        108           100 Finance                               1700
+        112 Jose Manuel          Urman                           7800        108           100 Finance                               1700
+        113 Luis                 Popp                            6900        108           100 Finance                               1700
+        205 Shelley              Higgins                        12008        101           110 Accounting                            1700
+        206 William              Gietz                           8300        205           110 Accounting                            1700
+
+106 rows selected.
+
+SQL> commit;
+
+Commit complete
+
 
 
 
